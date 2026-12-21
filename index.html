@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Robot Rescue – Type to Save</title>
+<meta name="claude:search" content="A sci-fi typing game where a rescue robot crosses a neon city as the player types words, commands and binary codes. It has three missions, WPM and accuracy scoring, and a local leaderboard.">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;900&family=Exo+2:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body><main>
+
+<section id="menu">
+<div class="hero"><canvas id="hero" width="1000" height="380"></canvas><h1>ROBOT RESCUE<br><span>TYPE TO SAVE</span></h1></div>
+<p class="tag">The city is falling. Your keyboard is the only weapon.</p>
+<p>Killer drones guard the survivor. Every letter you type fires your laser. Destroy each drone before it rams you, and chain 4 kills for Overdrive. Type each prompt exactly (capitals don’t matter) and use Backspace to fix mistakes. Three flawless words charge the EMP: press Enter to freeze the drone and repair your robot. Esc pauses.</p>
+<input id="name" maxlength="14" placeholder="Enter your player name" aria-label="Player name">
+<div class="cards">
+<button data-m="0"><b><em>🏙️</em>City Rescue</b>Type words to dash through the ruined city and leap the rubble.<br>75 seconds · Easy</button>
+<button data-m="1"><b><em>🔓</em>Emergency Hacking</b>Crack passwords, commands and binary locks. Mistakes drain time and energy.<br>90 seconds · Medium</button>
+<button data-m="2"><b><em>🔥</em>Final Rescue Mission</b>Storm the burning tower: doors, lasers and security systems.<br>120 seconds · Hard</button>
+</div>
+<h3 style="text-align:center">Leaderboard</h3><div id="board"></div>
+</section>
+
+<section id="game" hidden>
+<div id="hud" class="f"><span id="stats"></span><span><button id="pause">Pause</button> <button id="restart">Restart</button> <button id="quit">Menu</button> <button id="mute">Sound on</button></span></div>
+<div class="bar"><i id="tbar"></i></div><div class="bar"><i id="ebar"></i></div>
+<canvas id="cv" width="1000" height="380"></canvas>
+<p id="msg"></p><div id="word"></div>
+<input id="type" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type the prompt here">
+</section>
+</main>
+
+<div class="over" id="intro" hidden><div class="big" id="count"></div><p id="brief"></p></div>
+<div class="over" id="paused" hidden><div class="big">PAUSED</div><div class="row"><button id="resume">Resume mission</button></div></div>
+<div class="over" id="end" hidden><div class="big" id="title"></div><p id="result"></p><div class="row"><button id="again">Play again</button><button id="home">Choose another mission</button></div></div>
+
+<script src="script.js"></script></body></html>
